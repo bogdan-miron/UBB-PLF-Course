@@ -1,66 +1,66 @@
-### 1. `insert_at/4` - Insert Element at Position
-**Signature:** `insert_at(Element, List, Position, Result)`
+## insert_at/4
+Insert element at position N in a list (1-indexed).
 
-**Purpose:** Inserts an element into a list at a specified position (1-indexed).
-
-**Flow:**
-```
-Base Case (Position = 1):
-  insert_at(E, L, 1, [E|L])
-  └─> Prepend element E to list L
-
-Recursive Case (Position > 1):
-  insert_at(E, [H|T], N, [H|R])
-  ├─> Verify N > 1
-  ├─> Calculate N1 = N - 1
-  ├─> Keep head H in result
-  └─> Recurse on tail T with decremented position
+**Usage:**
+```prolog
+insert_at(x, [a,b,c], 2, Result).
+% Result = [a,x,b,c]
 ```
 
-**Examples:**
-- `insert_at(5, [1,2,3,4], 3, R)` → `R = [1, 2, 5, 3, 4]`
-- `insert_at(x, [a,b,c], 1, R)` → `R = [x, a, b, c]`
+**How it works:**
+- Position 1: prepend element to list
+- Position N: keep first element, recursively insert at position N-1 in rest of list
 
----
-
-### 2. `gcd/` - Greatest Common Divisor (Two Numbers)
-**Signature:** `gcd(A, B, GCD)`
-
-**Purpose:** Calculates GCD of two positive integers using Euclidean algorithm.
-
-**Flow:**
+**Trace example:**
 ```
-Base Case (B = 0):
-  gcd(A, 0, A)
-  └─> GCD is A (when A > 0)
-
-Recursive Case (B > 0):
-  gcd(A, B, GCD)
-  ├─> Verify B > 0
-  ├─> Calculate R = A mod B
-  └─> Recurse: gcd(B, R, GCD)
+insert_at(x, [a,b,c], 3, R)
+  → [a | insert_at(x, [b,c], 2, R1)]
+    → [a,b | insert_at(x, [c], 1, R2)]
+      → [a,b | [x,c]]
+Result: [a,b,x,c]
 ```
 
----
+## gcd/3
+Calculate greatest common divisor of two numbers (Euclidean algorithm).
 
-### 3. `gcd_list/2` - GCD of a List
-**Signature:** `gcd_list(List, GCD)`
-
-**Purpose:** Calculates GCD of all elements in a list.
-
-**Flow:**
-```
-Base Case (Single Element):
-  gcd_list([X], X)
-  └─> GCD of one element is itself (X > 0)
-
-Recursive Case (Multiple Elements):
-  gcd_list([H|T], GCD)
-  ├─> Recursively find GCD_T of tail T
-  └─> Calculate GCD of head H and GCD_T
+**Usage:**
+```prolog
+gcd(48, 18, GCD).
+% GCD = 6
 ```
 
-**Example:**
-- `gcd_list([12, 18, 24], GCD)` → `GCD = 6`
+**How it works:**
+- If B = 0, then GCD = A
+- Otherwise: GCD(A, B) = GCD(B, A mod B)
 
----
+**Trace example:**
+```
+gcd(48, 18, G)
+  → gcd(18, 12, G)  % 48 mod 18 = 12
+    → gcd(12, 6, G)  % 18 mod 12 = 6
+      → gcd(6, 0, G)  % 12 mod 6 = 0
+        → G = 6
+```
+
+## gcd_list/2
+Calculate GCD of all numbers in a list.
+
+**Usage:**
+```prolog
+gcd_list([48, 18, 12], GCD).
+% GCD = 6
+```
+
+**How it works:**
+- Single element: GCD is that element
+- Multiple elements: GCD(head, GCD(rest))
+
+**Trace example:**
+```
+gcd_list([48, 18, 12], G)
+  → gcd(48, gcd_list([18, 12], G1), G)
+    → gcd(48, gcd(18, gcd_list([12], G2), G1), G)
+      → gcd(48, gcd(18, 12, G1), G)
+        → gcd(48, 6, G)
+          → G = 6
+```
