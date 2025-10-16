@@ -5,7 +5,6 @@ Need to implement 2 operations on a linked list using recursion:
 - Invert/reverse the list
 - Find max element
 
-**Constraints:** no STL, no python built-ins (append, len, slicing etc), must be recursive
 
 ## Data Structures
 
@@ -60,3 +59,4 @@ max_rec(5, 5) -> max_rec(2, 5) -> max_rec(8, 8) -> max_rec(3, 8) -> returns 8
 ## Time Complexity
 - Inversion: O(n) - visits each node once
 - Maximum: O(n) - visits each node once
+
