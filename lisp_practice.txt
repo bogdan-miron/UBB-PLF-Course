@@ -1,0 +1,157 @@
+; Write a function to return the n-th element of a list, or NIL if such an element does not exist.
+
+(defun nth-element (n lst)
+
+  (cond 
+    
+    ( (null lst) nil )
+    
+    ( (= n 0) (car lst))
+    
+    (t (nth-element (- n 1) (cdr lst)))
+
+
+  )
+
+)
+
+; (print (nth-element 3 '(4 5 6 7 8 9 10)) )
+
+
+; Write a function to check whether an atom E is a member of a list which is not necessarily linear.
+
+(defun solve1 (n lst)
+  (cond
+    ((null lst) nil)
+    ((= (car lst) n) t)
+    (t (solve1 n (cdr lst)))
+  
+  )
+
+)
+
+; (print (solve1 3 '(6 2 8 7 4 2)))
+
+(defun solve2 (n lst)
+  (cond
+    
+    ((null lst) nil)
+    ((atom (car lst)) 
+      (cond 
+        ( ( = (car lst) n) t )
+        (t (solve2 n (cdr lst)))
+      
+      )
+    )
+    
+    ;this means that it is a list
+    (t (or (solve2 n (car lst)) (solve2 n (cdr lst))))
+  
+  )
+)
+; (print (solve2 3 '(6 2 8 (1 2) 2 (1 2 (3 4 (5 6) (3 8))) 4 2)))
+
+; Write a function to transform a linear list into a set
+
+(defun list_to_set (lst) 
+  
+  (cond 
+    ((null lst) nil)
+    ((solve1 (car lst) (cdr lst)) (list_to_set (cdr lst)))
+    (t (cons (car lst) (list_to_set (cdr lst))))
+  )
+
+
+)
+
+
+
+; (print (list_to_set '(3 2 2 1 4 4 5 3 9 9 10 3 3)))
+
+; Write a function to return the dot product of two vectors
+
+(defun dot_product(lst1 lst2)
+  (cond
+    ((null lst1) 0)
+
+    (t (+ (* (car lst1) (car lst2)) (dot_product (cdr lst1) (cdr lst2)))  )
+  
+  )
+)
+
+; (print 
+;   (dot_product '(1 2 3) '(4 5 6))
+; )
+
+; Write a function to return the depth of a list
+
+(defun list-depth (lst)
+  (cond
+    ((null lst) 1)                                           ; Empty list -> depth 0
+    ((atom (car lst)) (list-depth (cdr lst)))                ; Skip atoms, check rest
+    (t (max (+ 1 (list-depth (car lst)))                     ; 1 + depth of sublist
+            (list-depth (cdr lst))))))                       ; depth of rest
+
+; (print (list-depth '(1 2 3 (3 4) (5 (7  8 (9 10))6) 4 5)))
+
+; Sort a list without duplicates 
+
+(defun sort-without-duplicates (lst)
+  (cond
+    ((null lst) nil)
+    (t (insert-sorted (car lst) 
+                      (sort-without-duplicates (cdr lst))))))
+
+(defun insert-sorted (x sorted-lst)
+  (cond
+    ((null sorted-lst) (list x))                    ; Empty list - return (x)
+    ((= x (car sorted-lst)) sorted-lst)             ; Duplicate - skip it!
+    ((< x (car sorted-lst))                         ; x is smaller
+     (cons x sorted-lst))                           ; Insert at front
+    (t (cons (car sorted-lst)                       ; x is larger
+             (insert-sorted x (cdr sorted-lst)))))) ; Insert in correct position
+
+
+;  Write a function to return the intersection of two sets.
+
+(defun intersection_sets (lst1 lst2)
+
+  (cond
+    ((null lst1) nil)
+    ((member (car lst1) lst2) (cons (car lst1) (intersection_sets (cdr lst1) lst2)))
+    (t (intersection_sets (cdr lst1) lst2))
+  
+  )
+
+)
+
+; (print 
+;   (intersection_sets
+;     '(1 2 3 9 8 7)
+;     '(4 3 1 5 2 8)
+  
+;   )
+
+; )
+
+;) Write a function that inserts in a linear list a given atom A after the 2nd, 4th, 6th, ... element.
+
+(defun insert_even(n lst i)
+  (cond
+    ((null lst) nil)
+  
+    ((= (mod i 2) 0) 
+      (cons (car lst) (cons n (insert_even n (cdr lst) (+ i 1))))
+    )
+    
+    (t (cons (car lst) (insert_even n (cdr lst) (+ i 1))))
+  
+  )
+)
+
+(print (insert_even
+
+  9 '(1 2 3 4 5 6 7) 1
+
+))
+
